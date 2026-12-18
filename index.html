@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sourav Lenka · AI + Automation Developer</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a2a5e'/%3E%3Crect width='21' height='8' fill='%2381c4ff'/%3E%3Crect x='21' width='22' height='8' fill='%230a2a5e'/%3E%3Crect x='43' width='21' height='8' fill='%23e22718'/%3E%3Ctext x='32' y='46' font-family='Arial,sans-serif' font-weight='800' font-size='28' text-anchor='middle' fill='%23fff'%3ESL%3C/text%3E%3C/svg%3E">
+<meta name="claude:search" content="Animated portfolio of an AI agent and automation developer whose design borrows from cars: LFA-style tachometer intro, shift-light scroll bar, carbon-fibre texture, G-Wagon diff-lock switches and ladder-frame timeline, BMW M stripes. Has runnable agent workflows, an ask-my-agent terminal and a Spotify radio. A torn-paper cover lifts to reveal the headline while a car drives past, a road-like timeline runs sideways as you scroll, certifications sit on a bookshelf, a BMW-style radio with a spinning wheel plays tunes and a car key opens contact links. White and silver with BMW blue and M-stripe accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wh" viewBox="-20 -20 40 40"><circle r="18" fill="#14181f"/><circle r="9" fill="#d9dee6"/><path d="M0-9V9M-9 0H9M-6.4-6.4L6.4 6.4M6.4-6.4L-6.4 6.4" stroke="#8d98a8" stroke-width="2"/></symbol></svg>
+<div class="shift" id="shift" aria-hidden="true"></div><div class="speed" id="speed" aria-hidden="true"></div>
+<div class="mm" role="group" aria-label="Motion mode"><button id="m1" aria-pressed="false" title="M1: calm, less motion">M1</button><button id="m2" aria-pressed="true" title="M2: full throttle">M2</button></div>
+<div class="intro" id="intro"><svg class="gauge" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="#060b14" stroke="#ffffff40" stroke-width="3"/><path d="M43.4 156.6A80 80 0 1 1 156.6 156.6" fill="none" stroke="#ffffff30" stroke-width="8" stroke-linecap="round"/><path d="M176.1 124.7A80 80 0 0 1 156.6 156.6" fill="none" stroke="#e22718" stroke-width="8"/><g id="tk" stroke="#fff" fill="#fff" font-size="10" font-family="Barlow Condensed,Arial Narrow,sans-serif" text-anchor="middle"></g><rect x="74" y="118" width="52" height="24" rx="4" fill="#0d1524" stroke="#2d3f5e" stroke-width="1.5"/><text id="rpm" x="100" y="134" fill="#81c4ff" font-size="13" font-weight="800" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif">0000</text><rect x="132" y="118" width="22" height="24" rx="4" fill="#0d1524" stroke="#e22718" stroke-width="1.5"/><text id="gear" x="143" y="134" fill="#fff" font-size="13" font-weight="800" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif">N</text><g class="needle"><path d="M100 100V26" stroke="#81c4ff" stroke-width="4" stroke-linecap="round"/></g><circle cx="100" cy="100" r="12" fill="#14181f" stroke="#fff" stroke-width="3"/><text x="100" y="158" fill="#9fb3cf" font-size="9" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif">x1000 rpm</text></svg><div class="nm">Sourav Lenka</div><button class="start" id="st" aria-label="Start and enter the site">ENGINE<br>START</button></div>
+<div class="cur" id="cur"></div><div class="cur2" id="cur2"></div>
+<nav><a class="logo" href="#top">SL</a><div><a href="#work">Work</a><a href="#journey">Journey</a><a href="#agents" class="m">Agents</a><a href="#shelf">Shelf</a><a href="#radio">Radio</a><a href="#contact" class="m">Contact</a></div></nav>
+
+<header class="hero" id="top">
+ <div class="stick">
+  <div class="under">
+   <div class="bar a"></div><div class="bar b"></div><svg class="kid" viewBox="0 0 400 190" aria-hidden="true"><defs><pattern id="slat" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="5" height="10" fill="#ffffff66"/></pattern></defs><g fill="url(#slat)" stroke="#fff" stroke-width="5" stroke-linejoin="round"><path d="M20 30Q100 8 190 22L184 150Q100 172 34 118Z"/><path d="M380 30Q300 8 210 22L216 150Q300 172 366 118Z"/></g></svg>
+   <span class="hw">agents, automation &amp; fast cars</span>
+   <h2>AI +<br>Automation<br>Developer</h2>
+   <p>I build AI agents, RAG assistants and automation workflows that take over repeat work. Off the keyboard: G-Wagons, the Lexus LFA, and anything white with M stripes.</p>
+  </div>
+  <div class="paper" id="paper">
+   <div class="mstripe"><i></i><i></i><i></i></div>
+   <span class="hw top">hi, I’m</span>
+   <h1 id="name" aria-label="Sourav Lenka"><span>Sourav</span><span>Lenka</span></h1>
+   <div class="hint">Final-year B.Tech CSE · Rourkela, Odisha</div>
+   <span class="hw low">scroll to tear the paper ↓</span>
+   <svg class="car" id="car" viewBox="-20 0 285 100" role="button" tabindex="0" aria-label="Drawing of a white G-Wagon — click to honk and flash headlights"><defs><linearGradient id="beamg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#81c4ff" stop-opacity=".75"/><stop offset="100%" stop-color="#81c4ff" stop-opacity="0"/></linearGradient></defs><polygon class="beam" points="210,53 265,30 265,80 210,61" fill="url(#beamg)"/><ellipse cx="6" cy="46" rx="9" ry="16" fill="#14181f" stroke="#0a2a5e" stroke-width="2"/><path d="M14 84V17Q14 10 21 10H148L166 46H204Q209 46 209 52V84Z" fill="#f9fafb" stroke="#0a2a5e" stroke-width="3" stroke-linejoin="round"/><path d="M15 68H208V83H15Z" fill="#2a3340"/><g fill="#cfe6ff" stroke="#0a2a5e" stroke-width="2" stroke-linejoin="round"><path d="M24 44V18H54V44Z"/><path d="M60 44V18H97V44Z"/><path d="M103 44V18H141L157 44Z"/></g><rect x="30" y="4" width="100" height="4" rx="1" fill="#0a2a5e"/><g stroke="#0a2a5e" stroke-width="2"><path d="M57 14V68M100 14V68"/></g><rect x="86" y="50" width="9" height="3" fill="#0a2a5e"/><rect x="128" y="50" width="9" height="3" fill="#0a2a5e"/><rect x="159" y="38" width="9" height="12" rx="2" fill="#14181f"/><rect x="176" y="40" width="10" height="4" fill="#81c4ff" stroke="#0a2a5e" stroke-width="1.5"/><g fill="none" stroke-width="2"><path d="M18 56H206" stroke="#81c4ff"/><path d="M18 59H206" stroke="#0a2a5e"/><path d="M18 62H206" stroke="#e22718"/></g><circle cx="203" cy="57" r="7" fill="#fff" stroke="#0a2a5e" stroke-width="2.5"/><rect x="198" y="75" width="16" height="9" fill="#14181f"/><rect x="62" y="73" width="86" height="3" fill="#8d98a8"/><g fill="none" stroke="#14181f" stroke-width="7"><path d="M32 79A20 20 0 0 1 72 79"/><path d="M148 79A20 20 0 0 1 188 79"/></g><g class="w"><circle cx="52" cy="79" r="16" fill="#14181f"/><circle cx="52" cy="79" r="8" fill="#d9dee6"/><path d="M52 68v22M41 79h22" stroke="#8d98a8" stroke-width="2"/></g><g class="w"><circle cx="168" cy="79" r="16" fill="#14181f"/><circle cx="168" cy="79" r="8" fill="#d9dee6"/><path d="M168 68v22M157 79h22" stroke="#8d98a8" stroke-width="2"/></g></svg>
+  </div>
+ </div>
+</header>
+
+<div class="tick" aria-hidden="true"><div id="mq"></div></div>
+
+<section class="s" id="work">
+ <h2 class="ttl"><em>Built so far</em></h2><div class="ul"></div>
+ <p class="lead">Real repositories from my GitHub, from a hackathon credit-risk system to a Godot space shooter. Click a card to open the code.</p>
+ <div class="stats">
+  <div><b data-n="34">0</b><span>Public repositories</span></div>
+  <div><b data-n="1000" data-s="+">0</b><span>GitHub commits</span></div>
+  <div><b data-n="5">0</b><span>Internships</span></div>
+  <div><b data-n="30" data-s="+">0</b><span>Certificates earned</span></div>
+  <div><b data-n="1">0</b><span>National hackathon</span></div>
+ </div>
+ <a class="now" href="https://github.com/SouravLenka/BugScout" target="_blank" rel="noopener"><span class="pulse"></span><div class="now-txt"><h3>Now in the garage: BugScout</h3><p>A local-first testing agent that explores web apps, finds bugs and writes evidence-backed reports. Python, Playwright and Ollama.</p></div><span class="live-stat" id="bs-stat">[exploring DOM]</span></a>
+ <span class="hw" style="margin-bottom:12px">flip a diff lock to filter</span>
+ <div class="fl dl" id="fl" role="group" aria-label="Filter projects"></div>
+ <div class="g" id="g"></div>
+ <div class="lang" id="lang"><h3 style="font-size:44px;margin-bottom:12px">Under the hood</h3><p class="lead" style="margin-bottom:14px">Public repositories by main language.</p></div>
+ <div class="chips" id="chips"></div>
+</section>
+
+<div class="tw" id="journey"><div class="pin" id="pin">
+ <div class="hd"><div class="hd-top"><h2 class="ttl in" style="font-size:clamp(46px,8vw,96px)"><em>The journey</em></h2><div class="odo-pill"><b id="j-yr">2020</b><span id="j-lbl">Start line</span></div></div><span class="hw" style="color:var(--sky)">keep scrolling or click a checkpoint dot</span></div>
+ <div class="rail" id="rail"></div><div class="pr"><i id="prog"></i></div>
+</div></div>
+
+<div class="tread" aria-hidden="true"></div>
+<section class="s" id="agents">
+ <h2 class="ttl"><em>Agent lab</em></h2><div class="ul"></div>
+ <p class="lead">Pick a pipeline and run it to see how the pieces hand work to each other. Then ask my agent a question.</p>
+ <div class="lab">
+  <div class="flow">
+   <div class="fl dl" id="ft" role="group" aria-label="Choose a workflow"></div>
+   <div class="nodes" id="nodes"></div>
+   <button class="run" id="run">Run workflow</button>
+   <pre class="log" id="log" aria-live="polite">Press Run workflow.</pre>
+   <p class="fnote">Simplified diagrams of how my projects work.</p>
+  </div>
+  <div class="term">
+   <div class="tb"><i></i><i></i><i></i><span>ask-sourav-agent</span></div>
+   <div class="out" id="tout" aria-live="polite"></div>
+   <div class="tq" id="tq"></div>
+   <div class="ti"><input id="ti" placeholder="Ask about projects, agents, cars…" aria-label="Ask my agent"><button id="ts">Send</button></div>
+   <small>Runs locally in your browser · try <kbd>help</kbd>, <kbd>rev</kbd>, <kbd>radio</kbd>, or ↑/↓ history</small>
+  </div>
+ </div>
+</section>
+
+<div class="tread" aria-hidden="true"></div>
+<section class="s" id="shelf">
+ <h2 class="ttl"><em>The learning shelf</em></h2><div class="ul"></div>
+ <p class="lead">Certificates, internships and programs. Nineteen books on the shelf, so pick one.</p>
+ <div class="shelf" id="books"></div>
+ <div class="det" id="det" role="status"><div class="det-head"><h3>Pick a book</h3><div class="det-nav"><button type="button" id="prev-book" aria-label="Previous book">←</button><button type="button" id="rnd-book">Surprise me</button><button type="button" id="next-book" aria-label="Next book">→</button></div></div><div id="det-body"><p>Hover a spine to pull it out, click to read about it.</p></div></div>
+ <span class="hw" style="margin-top:34px">also collected</span>
+ <div class="chips" id="more" style="margin-top:12px"></div>
+</section>
+
+<div class="tread" aria-hidden="true"></div>
+<section class="s" id="radio">
+ <h2 class="ttl"><em>Radio</em></h2><div class="ul"></div>
+ <p class="lead">Tune into Spotify on the CarPlay head unit, or switch to the built-in M-Cockpit FM synthesizer.</p>
+ <div class="rt" id="rt" role="group" aria-label="Radio source"></div>
+
+ <div class="sp headunit" id="sp">
+  <div class="hu-top">
+   <span class="hu-brand"><i class="hu-dot" id="sp-led"></i>CARPLAY · SPOTIFY</span>
+   <div class="hu-opts">
+    <button type="button" class="hu-pill" id="sp-compact" aria-pressed="false" title="Toggle compact 152px or full 352px player">Compact</button>
+    <button type="button" class="hu-pill" id="sp-theme" aria-pressed="true" title="Toggle dark or light Spotify embed">Dark theme</button>
+    <a class="hu-pill hid" id="sp-ext" target="_blank" rel="noopener">Open ↗</a>
+   </div>
+  </div>
+  <div class="row">
+   <input id="spi" placeholder="Paste a Spotify playlist, album, track link or URI" aria-label="Spotify link">
+   <button class="ld" id="spl">Load</button>
+   <button type="button" class="hu-clr" id="sp-clr" title="Clear current player">Clear</button>
+  </div>
+  <div class="sp-presets" id="sp-pre" role="group" aria-label="Quick drive playlists"></div>
+  <div class="sp-dock" id="spf"></div>
+  <div class="sp-foot"><p class="msg" id="spm"></p><div class="sp-hist" id="sp-hist"></div></div>
+ </div>
+
+ <div class="radio hid" id="rbox">
+  <div class="rim-wrap">
+   <button type="button" class="rim" id="rim-btn" aria-label="Play or stop car radio" title="Click wheel to Play / Stop"><span class="caliper" aria-hidden="true"></span></button>
+   <span class="rim-hint">TAP WHEEL · <b id="rim-state">IDLE</b></span>
+  </div>
+  <div class="rb">
+   <div class="screen">
+    <div class="scr-meta"><span>FM · DAB+ · RDS</span><span id="rds-mode">STEREO · EQ DRIVE</span><span id="r-timer">00:00</span></div>
+    <div class="scr-main">
+     <div><b id="freq">98.1</b> <span id="stn">Focus mode</span><small class="bpm" id="bpm">231 BPM · STEREO</small><small class="rds-txt" id="rds-txt">SYNTH ARPEGGIO · PRESS PLAY TO IGNITE</small></div>
+     <div class="bars" id="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+   </div>
+   <div class="ctrl">
+    <div class="tune-nav">
+     <button type="button" id="r-prev" aria-label="Previous station">◂</button>
+     <div class="pre" id="pre"></div>
+     <button type="button" id="r-next" aria-label="Next station">▸</button>
+    </div>
+    <div class="fx-row">
+     <button type="button" class="fx-btn" id="fx-bass" aria-pressed="true" title="Toggle deep bass boost">BASS</button>
+     <button type="button" class="fx-btn" id="fx-eng" aria-pressed="false" title="Toggle subtle V10 cabin hum">CABIN</button>
+     <button type="button" class="fx-btn" id="fx-eq" title="Cycle EQ curve">EQ: DRIVE</button>
+     <label class="vol-wrap" aria-label="Volume"><span>VOL</span><input type="range" id="vol" min="0" max="100" value="75"><b id="vol-pct">75%</b></label>
+     <button class="pw" id="pw" aria-pressed="false">Play</button>
+    </div>
+   </div>
+  </div>
+ </div>
+ <p class="note hid" id="stnote">Studio tunes &amp; FM tuning static are synthesized live in your browser.</p>
+</section>
+
+<section class="contact" id="contact">
+ <h2 class="ttl"><em>Get in touch</em></h2>
+ <span class="hw">press a button on the key</span>
+ <div class="fob">
+  <span class="fob-led" id="fob-led" aria-hidden="true"></span>
+  <div class="badge">SOURAV</div>
+  <a href="mailto:lenkasourav09@gmail.com" data-say="Opening your email app">Email</a>
+  <a href="https://www.linkedin.com/in/souravlenkaaa" target="_blank" rel="noopener" data-say="Taking you to LinkedIn">LinkedIn</a>
+  <a href="https://github.com/SouravLenka" target="_blank" rel="noopener" data-say="Taking you to GitHub">GitHub</a>
+  <button type="button" id="copy">Copy email</button>
+ </div>
+ <div class="say" id="say" role="status"></div>
+ <div class="big" aria-hidden="true">LENKA</div><svg class="exh" id="exh" viewBox="0 0 160 84" role="button" tabindex="0" aria-label="Rev the Lexus LFA triple exhaust"><g fill="#c9d1dc" stroke="#6f7a8a" stroke-width="3"><circle cx="56" cy="26" r="20"/><circle cx="104" cy="26" r="20"/><circle cx="80" cy="58" r="20"/></g><g fill="#05080d"><circle cx="56" cy="26" r="13"/><circle cx="104" cy="26" r="13"/><circle cx="80" cy="58" r="13"/></g><g class="gl" fill="none" stroke="#e22718" stroke-width="2"><circle cx="56" cy="26" r="9"/><circle cx="104" cy="26" r="9"/><circle cx="80" cy="58" r="9"/></g></svg><span class="hw" id="exh-hw">tuned for 9,000 rpm · click exhaust to rev</span>
+</section>
+<div class="mstripe"><i></i><i></i><i></i></div>
+<footer><div class="plate">SL 2027</div><br>© 2026 Sourav Lenka · Projects from github.com/SouravLenka · Built with HTML, CSS and a lot of horsepower</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
