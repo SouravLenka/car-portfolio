@@ -3,6 +3,10 @@
 Portfolio of an AI agent and automation developer. The design language is borrowed from three cars:
 a G-Wagon, a Lexus LFA and a white BMW M. Plain HTML, CSS and JavaScript, no build step.
 
+## Live website
+
+**[Visit the portfolio — soradevbmw.vercel.app](https://soradevbmw.vercel.app/)**
+
 ## Car-inspired design details
 - **Lexus LFA:** carbon-fibre weave texture, the digital tachometer intro with an ENGINE START button, triple exhaust tips in the footer.
 - **G-Wagon:** rivets on panels, rocker-style "diff lock" filter switches with red lamps, a ladder-frame timeline with a rolling wheel.
@@ -15,7 +19,7 @@ Open `index.html`, or serve the folder:
     python3 -m http.server 8000
 
 ## Deploy
-Drag the folder onto Vercel or Netlify, or push it to GitHub and enable GitHub Pages.
+The site is deployed on Vercel: [soradevbmw.vercel.app](https://soradevbmw.vercel.app/). The GitHub repository is connected for automatic deployments.
 
 ## Make it yours
 - **Spotify:** set `SPOTIFY_URL` at the top of `script.js`. Visitors can also paste their own link in the radio.
