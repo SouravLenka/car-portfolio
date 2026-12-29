@@ -26,9 +26,6 @@ function honkCar(){
  try{var A=new (window.AudioContext||window.webkitAudioContext)(),t=A.currentTime;[392,493.88].forEach(function(freq){var o=A.createOscillator(),g=A.createGain();o.type='triangle';o.frequency.setValueAtTime(freq,t);g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.08,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.14);g.gain.setValueAtTime(.001,t+.18);g.gain.exponentialRampToValueAtTime(.08,t+.2);g.gain.exponentialRampToValueAtTime(.0001,t+.34);o.connect(g);g.connect(A.destination);o.start(t);o.stop(t+.36)})}catch(e){}
 }
 car.onclick=honkCar;car.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();honkCar()}};
-/* BugScout live status */
-var bsStat=$('bs-stat'),bsSteps=['[exploring DOM]','[scanning routes]','[capturing trace]','[writing report]'],bsIdx=0;
-setInterval(function(){if(!bsStat||document.body.classList.contains('calm'))return;bsIdx=(bsIdx+1)%bsSteps.length;bsStat.textContent=bsSteps[bsIdx]},2400);
 /* reveal + counters */
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var t=e.target;t.classList.add('in');io.unobserve(t);
  if(t.classList.contains('stats'))[].forEach.call(t.querySelectorAll('b'),function(b){var n=+b.dataset.n,s=b.dataset.s||'',st=performance.now();(function f(now){var q=Math.min((now-st)/1400,1);b.innerHTML=(Math.round(n*(1-Math.pow(1-q,3)))+s).split('').map(function(c){return '<span class="dg">'+c+'</span>'}).join('');if(q<1)requestAnimationFrame(f)})(st)})})},{threshold:.25});
